@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 48px 20px;
+            font-family: Verdana, Arial, sans-serif;
+            color: #ffffff;
+            background: radial-gradient(
+                circle at 50% 35%,
+                #301050 0%,
+                #0B0B14 55%,
+                #000000 100%
+            );
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        main {
+            position: relative;
+            z-index: 20;
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(36px, 6vw, 56px);
+            text-shadow: 0 0 18px #a855f766;
+        }
+
+        .subtitle {
+            margin: 0 0 36px;
+            color: #cbb8e8;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .project-card {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 28px 24px;
+            border-radius: 22px;
+            background: #141222dd;
+            border: 1px solid #a855f7;
+            box-shadow: 0 0 28px #a855f733;
+        }
+
+        .project-card h2 {
+            margin: 0 0 10px;
+            font-size: 24px;
+            color: #e9d5ff;
+        }
+
+        .project-card p {
+            margin: 0 0 22px;
+            color: #c7bfd6;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .launch-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 999px;
+            border: 2px solid #ffffff;
+            background: transparent;
+            cursor: pointer;
+            transition: transform 0.25s ease, text-shadow 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .launch-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 18px #a855f755;
+            text-shadow:
+                0 0 8px #6526a0,
+                0 0 16px #a855f7,
+                0 0 28px #9333ea;
+        }
+
+        #background-waves {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 20% 40%, #47147755 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 65%, #32105A66 0%, transparent 50%);
+            filter: blur(35px);
+        }
+
+        #particles {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #c084fc;
+            box-shadow: 0 0 10px #c084fc;
+        }
+
+        #bottom-smoke {
+            position: fixed;
+            left: -15%;
+            bottom: -130px;
+            width: 130%;
+            height: 430px;
+            background:
+                radial-gradient(ellipse at 12% 85%, #a855f744 0%, transparent 38%),
+                radial-gradient(ellipse at 28% 65%, #7e22ce33 0%, transparent 28%),
+                radial-gradient(ellipse at 43% 100%, #c084fc55 0%, transparent 35%),
+                radial-gradient(ellipse at 57% 72%, #9333ea22 0%, transparent 32%),
+                radial-gradient(ellipse at 72% 90%, #a855f744 0%, transparent 40%),
+                radial-gradient(ellipse at 91% 70%, #7e22ce33 0%, transparent 30%);
+            opacity: 0.25;
+            filter: blur(28px);
+            pointer-events: none;
+            z-index: 5;
+            animation: smokeDrift 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes smokeDrift {
+            from { transform: translateX(-3%) translateY(0); }
+            to { transform: translateX(3%) translateY(-25px); }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>My Projects</h1>
+        <p class="subtitle">Pick a project below to jump straight in.</p>
+
+        <section class="project-card">
+            <h2>RLTiers</h2>
+            <p>Player rankings, tier placements, live leaderboard points, account settings, and admin tools.</p>
+            <a class="launch-btn" href="https://rltiers.zainiscool-comcom.workers.dev/">Open RLTiers</a>
+        </section>
+    </main>
+
+    <div id="background-waves" aria-hidden="true"></div>
+    <div id="particles" aria-hidden="true"></div>
+    <div id="bottom-smoke" aria-hidden="true"></div>
+
+    <script>
+        'use strict';
+        const particleContainer = document.getElementById('particles');
+        for (let i = 0; i < 45; i++) {
+            const particle = document.createElement('span');
+            const x = (Math.random() - 0.5) * 200;
+            const y = (Math.random() - 0.5) * 200;
+            const duration = 5 + Math.random() * 10;
+            particle.animate(
+                [
+                    { transform: 'translate(0, 0)' },
+                    { transform: 'translate(' + x + 'px, ' + y + 'px)' }
+                ],
+                {
+                    duration: duration * 1000,
+                    iterations: Infinity,
+                    direction: 'alternate',
+                    easing: 'ease-in-out'
+                }
+            );
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particleContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

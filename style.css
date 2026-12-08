@@ -1,0 +1,127 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#gradient-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  display: block;
+}
+
+h1 {
+  position: fixed;
+  top: 8.5rem; /* Nudged slightly higher from 10rem */
+  left: 50%;
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  letter-spacing: -0.02em;
+  text-align: center;
+  transform: translate(-50%, 0);
+
+  background: linear-gradient(90deg, #8a2be2, #00f2fe, #ff007f, #8a2be2);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  
+  animation: slideUpFade 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards, 
+             shimmerGradient 6s linear infinite;
+}
+
+/* Nudged higher to match the new 8.5rem header offset */
+.button-container {
+  position: fixed;
+  top: calc(8.5rem + clamp(2.5rem, 6vw, 6rem) + 2.2rem); 
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.5rem;
+  z-index: 10;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  padding: 1.25rem 3rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  cursor: pointer;
+  
+  /* Smooth out both the entrance animation and the hover state */
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              background 0.3s ease, 
+              border-color 0.3s ease, 
+              box-shadow 0.3s ease;
+
+  opacity: 0;
+  animation: slideUpFadeBtn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+
+/* Lifts up cleanly on hover, springs right back when the cursor leaves */
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(0, 242, 254, 0.25);
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    /* Updated starting calculation to match top: 8.5rem */
+    transform: translate(-50%, calc(50vh - 50% - 8.5rem));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes slideUpFadeBtn {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(50vh - 50%));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmerGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+
+/* Creates a dark tint layer over your WebGL canvas to tone down the brightness */
+#gradient-canvas::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(160, 160, 160, 0); /* Adjust 0.35: higher = darker, lower = brighter */
+  z-index: -1;
+  pointer-events: none;
+}
